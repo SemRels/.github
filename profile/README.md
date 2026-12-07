@@ -5,16 +5,16 @@
 
 [![Latest Release](https://img.shields.io/github/v/release/SemRels/semrel?label=semrel&color=6366f1&logo=go&logoColor=white)](https://github.com/SemRels/semrel/releases/latest)
 [![Website](https://img.shields.io/badge/docs-www.semrel.io-6366f1)](https://www.semrel.io)
-[![Plugin Registry](https://img.shields.io/badge/plugins-46%20official-10b981)](https://registry.semrel.io)
+[![Plugin Registry](https://img.shields.io/badge/plugins-55%20official-10b981)](https://registry.semrel.io)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community%20(Release%20Ping)-5865F2?logo=discord&logoColor=white)](https://discord.gg/w8zTm2r3jg)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://github.com/SemRels/semrel/blob/main/LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/SemRels/semrel/badge)](https://scorecard.dev/viewer/?uri=github.com/SemRels/semrel)
 
-[**🌐 Official Documentation (EN / DE)**](https://www.semrel.io) · [**⚡ 5-Minute Quick Start**](https://www.semrel.io/getting-started/quick-start/) · [**⚔️ vs semantic-release / GoReleaser**](https://www.semrel.io/guide/comparison/) · [**🧩 46 Official Plugins**](https://www.semrel.io/plugins/) · [**📦 Plugin Registry**](https://registry.semrel.io) · [**💬 Discord (Release Ping)**](https://discord.gg/w8zTm2r3jg)
+[**🌐 Official Documentation (EN / DE)**](https://www.semrel.io) · [**⚡ 5-Minute Quick Start**](https://www.semrel.io/getting-started/quick-start/) · [**⚔️ vs semantic-release / GoReleaser**](https://www.semrel.io/guide/comparison/) · [**🧩 Official Plugins**](https://www.semrel.io/plugins/) · [**📦 Plugin Registry**](https://registry.semrel.io) · [**💬 Discord (Release Ping)**](https://discord.gg/w8zTm2r3jg)
 
 ---
 
-**semrel** automates your entire **Semantic Versioning (SemVer)** and release lifecycle using [Conventional Commits](https://www.conventionalcommits.org/) — shipped as a **single ~12 MB static Go binary** with **zero Node.js dependencies**, **46 official plugins**, **monorepo workspaces**, **air-gap lockfiles (`.semrel.lock`)**, and **Sigstore Cosign v3 + SBOM + SLSA Level 1** supply-chain security.
+**semrel** automates your entire **Semantic Versioning (SemVer)** and release lifecycle using [Conventional Commits](https://www.conventionalcommits.org/) — shipped as a **single ~12 MB static Go binary** with **zero Node.js dependencies**, **55 official plugins**, **monorepo workspaces**, **air-gap lockfiles (`.semrel.lock`)**, and **Sigstore Cosign v3 + SBOM + SLSA Level 1** supply-chain security.
 
 ## ⚡ Why Teams Switch to `semrel`
 
@@ -25,7 +25,7 @@
 | **Scope-Based Bump Rules** | **✅ Native** | ✅ | ❌ | ❌ |
 | **Air-Gap / Offline CI** | **✅ `.semrel.lock` + SHA-256 restore** | ❌ Requires npm registry | ✅ | ❌ |
 | **Supply-Chain Security** | **✅ Cosign v3 + SBOM + SLSA L1** | ❌ 400+ transitive npm deps | ✅ Cosign + SBOM | ❌ |
-| **Plugin Ecosystem** | **46 official plugins (any language)** | JavaScript-only npm packages | Built-in Go steps | Hardcoded |
+| **Plugin Ecosystem** | **55 official plugins (any language)** | JavaScript-only npm packages | Built-in Go steps | Hardcoded |
 | **Monorepo Workspaces** | **✅ 100% Free (`semrel workspace`)** | ✅ Community plugins | 💰 $3,300/yr Pro tier | ✅ |
 | **License & Pricing** | **✅ Apache 2.0 ($0 forever)** | ✅ MIT | 💰 Pro paywall | ✅ Apache 2.0 |
 
@@ -40,21 +40,21 @@
 | [**SemRels/semrel**](https://github.com/SemRels/semrel) | Core CLI & semantic release automation engine (`release`, `workspace`, `plugin`, `commitlint`, `doctor`) | [Docs](https://www.semrel.io/getting-started/introduction/) · [Releases](https://github.com/SemRels/semrel/releases) |
 | [**SemRels/semrel-docs**](https://github.com/SemRels/semrel-docs) | Bilingual (English & German) documentation, migration guides, and CI/CD templates | [www.semrel.io](https://www.semrel.io) |
 | [**SemRels/semrel-registry**](https://github.com/SemRels/semrel-registry) | Global plugin registry API, JSON Schemas (`/schemas/core/v1.json`), and web catalog | [registry.semrel.io](https://registry.semrel.io) |
-| [**SemRels/semrel-plugins**](https://github.com/SemRels/semrel-plugins) | Index of all 46 official first-party plugins across 8 pipeline categories | [Plugin Catalog](https://www.semrel.io/plugins/) |
+| [**SemRels/semrel-plugins**](https://github.com/SemRels/semrel-plugins) | Index of official first-party plugins across 8 pipeline categories | [Plugin Catalog](https://www.semrel.io/plugins/) |
 | [**SemRels/plugin-template**](https://github.com/SemRels/plugin-template) | Starter template and Go SDK for building custom `semrel` plugins in minutes | [Plugin SDK Guide](https://www.semrel.io/plugins/sdk/) |
 
 ---
 
-## 🧩 46 Official Plugins Across 8 Pipeline Categories
+## 🧩 55 Official Plugins Across 8 Pipeline Categories
 
-Install any plugin via `semrel plugin install @semrel/<name>` and restore pinned SHA-256 binaries offline in CI via `semrel plugin restore`:
+Install plugins available in the registry via `semrel plugin install @semrel/<name>` and restore pinned SHA-256 binaries offline in CI via `semrel plugin restore`. The seven new publishers and two new updaters have released version `0.1.0`, but their public registry deployment is pending.
 
 - **Conditions (6):** [`condition-github-actions`](https://github.com/SemRels/condition-github-actions) (GitHub & GHES) · [`condition-gitlab-ci`](https://github.com/SemRels/condition-gitlab-ci) · [`condition-gitea-actions`](https://github.com/SemRels/condition-gitea-actions) · [`condition-bitbucket-pipelines`](https://github.com/SemRels/condition-bitbucket-pipelines) · [`condition-circleci`](https://github.com/SemRels/condition-circleci) · [`condition-generic`](https://github.com/SemRels/condition-generic)
 - **Analyzers (2):** [`analyzer-conventional`](https://github.com/SemRels/analyzer-conventional) · [`analyzer-default`](https://github.com/SemRels/analyzer-default)
 - **Generators (3):** [`generator-changelog-md`](https://github.com/SemRels/generator-changelog-md) · [`generator-changelog-html`](https://github.com/SemRels/generator-changelog-html) · [`generator-release-notes`](https://github.com/SemRels/generator-release-notes)
-- **Updaters (15):** [`updater-go`](https://github.com/SemRels/updater-go) · [`updater-npm`](https://github.com/SemRels/updater-npm) · [`updater-cargo`](https://github.com/SemRels/updater-cargo) · [`updater-python`](https://github.com/SemRels/updater-python) · [`updater-docker`](https://github.com/SemRels/updater-docker) · [`updater-helm`](https://github.com/SemRels/updater-helm) · [`updater-maven`](https://github.com/SemRels/updater-maven) · [`updater-gradle`](https://github.com/SemRels/updater-gradle) · [`updater-nuget`](https://github.com/SemRels/updater-nuget) · [`updater-composer`](https://github.com/SemRels/updater-composer) · [`updater-pubspec`](https://github.com/SemRels/updater-pubspec) · [`updater-zig`](https://github.com/SemRels/updater-zig) · [`updater-homebrew`](https://github.com/SemRels/updater-homebrew) · [`updater-terraform`](https://github.com/SemRels/updater-terraform) · [`updater-replace`](https://github.com/SemRels/updater-replace)
+- **Updaters (17):** [`updater-go`](https://github.com/SemRels/updater-go) · [`updater-npm`](https://github.com/SemRels/updater-npm) · [`updater-cargo`](https://github.com/SemRels/updater-cargo) · [`updater-python`](https://github.com/SemRels/updater-python) · [`updater-docker`](https://github.com/SemRels/updater-docker) · [`updater-helm`](https://github.com/SemRels/updater-helm) · [`updater-maven`](https://github.com/SemRels/updater-maven) · [`updater-gradle`](https://github.com/SemRels/updater-gradle) · [`updater-nuget`](https://github.com/SemRels/updater-nuget) · [`updater-composer`](https://github.com/SemRels/updater-composer) · [`updater-pubspec`](https://github.com/SemRels/updater-pubspec) · [`updater-zig`](https://github.com/SemRels/updater-zig) · [`updater-homebrew`](https://github.com/SemRels/updater-homebrew) · [`updater-terraform`](https://github.com/SemRels/updater-terraform) · [`updater-replace`](https://github.com/SemRels/updater-replace) · [`updater-ruby`](https://github.com/SemRels/updater-ruby) · [`updater-mix`](https://github.com/SemRels/updater-mix)
 - **Packagers (1):** [`packager-nfpm`](https://github.com/SemRels/packager-nfpm) (`.deb`, `.rpm`, `.apk` Linux packages)
-- **Publishers (6):** [`publisher-npm`](https://github.com/SemRels/publisher-npm) · [`publisher-pypi`](https://github.com/SemRels/publisher-pypi) · [`publisher-crates`](https://github.com/SemRels/publisher-crates) · [`publisher-docker`](https://github.com/SemRels/publisher-docker) · [`publisher-oci`](https://github.com/SemRels/publisher-oci) · [`publisher-generic-http`](https://github.com/SemRels/publisher-generic-http)
+- **Publishers (13):** [`publisher-npm`](https://github.com/SemRels/publisher-npm) · [`publisher-pypi`](https://github.com/SemRels/publisher-pypi) · [`publisher-crates`](https://github.com/SemRels/publisher-crates) · [`publisher-docker`](https://github.com/SemRels/publisher-docker) · [`publisher-oci`](https://github.com/SemRels/publisher-oci) · [`publisher-generic-http`](https://github.com/SemRels/publisher-generic-http) · [`publisher-maven`](https://github.com/SemRels/publisher-maven) · [`publisher-nuget`](https://github.com/SemRels/publisher-nuget) · [`publisher-pubdev`](https://github.com/SemRels/publisher-pubdev) · [`publisher-rubygems`](https://github.com/SemRels/publisher-rubygems) · [`publisher-hex`](https://github.com/SemRels/publisher-hex) · [`publisher-gradle-plugin`](https://github.com/SemRels/publisher-gradle-plugin) · [`publisher-vscode`](https://github.com/SemRels/publisher-vscode)
 - **Providers (5):** [`provider-github`](https://github.com/SemRels/provider-github) · [`provider-gitlab`](https://github.com/SemRels/provider-gitlab) · [`provider-gitea`](https://github.com/SemRels/provider-gitea) · [`provider-bitbucket`](https://github.com/SemRels/provider-bitbucket) · [`provider-git`](https://github.com/SemRels/provider-git)
 - **Hooks (8):** [`hook-discord`](https://github.com/SemRels/hook-discord) · [`hook-slack`](https://github.com/SemRels/hook-slack) · [`hook-teams`](https://github.com/SemRels/hook-teams) · [`hook-matrix`](https://github.com/SemRels/hook-matrix) · [`hook-email`](https://github.com/SemRels/hook-email) · [`hook-jira`](https://github.com/SemRels/hook-jira) · [`hook-exec`](https://github.com/SemRels/hook-exec) · [`hook-gitplugin`](https://github.com/SemRels/hook-gitplugin)
 
