@@ -47,7 +47,7 @@
 
 ## 🧩 55 Official Plugins Across 8 Pipeline Categories
 
-Install plugins available in the registry via `semrel plugin install @semrel/<name>` and restore pinned SHA-256 binaries offline in CI via `semrel plugin restore`. The seven new publishers and two new updaters have released version `0.1.0`, but their public registry deployment is pending.
+Install plugins via `semrel plugin install @semrel/<name>` and restore pinned SHA-256 binaries offline in CI via `semrel plugin restore`:
 
 - **Conditions (6):** [`condition-github-actions`](https://github.com/SemRels/condition-github-actions) (GitHub & GHES) · [`condition-gitlab-ci`](https://github.com/SemRels/condition-gitlab-ci) · [`condition-gitea-actions`](https://github.com/SemRels/condition-gitea-actions) · [`condition-bitbucket-pipelines`](https://github.com/SemRels/condition-bitbucket-pipelines) · [`condition-circleci`](https://github.com/SemRels/condition-circleci) · [`condition-generic`](https://github.com/SemRels/condition-generic)
 - **Analyzers (2):** [`analyzer-conventional`](https://github.com/SemRels/analyzer-conventional) · [`analyzer-default`](https://github.com/SemRels/analyzer-default)
