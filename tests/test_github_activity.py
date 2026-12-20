@@ -46,6 +46,9 @@ class EventTests(unittest.TestCase):
         with mock.patch.object(feed, "github", return_value=None):
             with self.assertRaises(feed.FeedError):
                 feed.event_message(issue(), "token")
+        with mock.patch.object(feed, "github", return_value=[]):
+            with self.assertRaises(feed.FeedError):
+                feed.event_message(issue(), "token")
 
     def test_supported_links(self):
         variants = [
@@ -226,6 +229,7 @@ class StateTests(unittest.TestCase):
             {"version": 1, "anchor": "2", "seen": ["1"]},
             {"version": 1, "anchor": "1", "seen": ["1", "1"]},
             {"version": 2, "anchor": None, "seen": []},
+            {"version": True, "anchor": None, "seen": []},
         ):
             encoded = base64.b64encode(json.dumps(state).encode()).decode()
             with self.subTest(state=state), mock.patch.object(feed, "github", return_value={"content": encoded, "sha": "x"}):

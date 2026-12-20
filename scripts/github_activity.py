@@ -109,7 +109,7 @@ def read_state(token):
         sha = result["sha"]
         seen = state["seen"]
         anchor = state["anchor"]
-        if (state["version"] != 1 or not isinstance(seen, list)
+        if (type(state["version"]) is not int or state["version"] != 1 or not isinstance(seen, list)
                 or len(seen) > EVENT_LIMIT * 2
                 or any(not isinstance(item, str) or not re.fullmatch(r"[0-9]+", item) for item in seen)
                 or len(set(seen)) != len(seen)
@@ -188,7 +188,7 @@ def event_message(event, token):
     else:
         return None
     metadata = github("/repos/" + name, token)
-    if metadata is None:
+    if not isinstance(metadata, dict):
         raise FeedError("Could not verify an event repository; manual investigation required")
     if (metadata.get("private") is not False or metadata.get("visibility") != "public"
             or metadata.get("id") != repo.get("id")
