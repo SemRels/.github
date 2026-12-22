@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       bootstrap:
-        description: Initialize missing state without posting historical events
+        description: Initialize the feed checkpoint without posting to Discord
         type: boolean
         default: false
 
@@ -36,7 +36,7 @@ jobs:
       - run: python3 -m unittest discover -s tests -v
 
   feed:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -46,9 +46,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Initialize feed checkpoint
+        if: github.event_name == 'workflow_dispatch' && inputs.bootstrap
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BOOTSTRAP: "true"
+        run: python3 scripts/github_activity.py
       - name: Publish public events
+        if: github.event_name == 'schedule' || !inputs.bootstrap
         env:
           GITHUB_TOKEN: ${{ github.token }}
           DISCORD_GITHUB_ACTIVITY_WEBHOOK_URL: ${{ secrets.DISCORD_GITHUB_ACTIVITY_WEBHOOK_URL }}
-          BOOTSTRAP: ${{ inputs.bootstrap }}
         run: python3 scripts/github_activity.py

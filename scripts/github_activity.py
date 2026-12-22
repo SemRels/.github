@@ -207,13 +207,18 @@ def validate_webhook(url):
 def run(token, webhook, bootstrap=False):
     if not token:
         raise FeedError("GitHub token is missing")
-    webhook = validate_webhook(webhook)
     state, sha = read_state(token)
+    if bootstrap and state is not None:
+        print("Feed already initialized; no events posted.")
+        return
+    if not bootstrap:
+        if state is None:
+            raise FeedError("Feed state is missing; explicit bootstrap is required. "
+                            "For first-time setup, dispatch Public GitHub activity on main with bootstrap enabled.")
+        webhook = validate_webhook(webhook)
     events, full_window = fetch_events(token)
     ids = [str(event["id"]) for event in events]
-    if state is None:
-        if not bootstrap:
-            raise FeedError("Feed state is missing; explicit bootstrap is required")
+    if bootstrap:
         # A previous interrupted bootstrap may already have created the branch.
         branch = github(f"/repos/{REPOSITORY}/git/ref/heads/{STATE_BRANCH}", token)
         if branch is None:
