@@ -26,17 +26,26 @@ notifications. It ignores its own state-branch pushes.
 
 ### Setup and operation
 
-1. Configure the repository Actions secret `DISCORD_GITHUB_ACTIVITY_WEBHOOK_URL`
-   with the dedicated Discord webhook URL. Never put it in code, logs or an issue.
-2. Merge this workflow into `main`. Enable Actions and allow the workflow's
+1. Merge this workflow into `main`. Enable Actions and allow the workflow's
    `GITHUB_TOKEN` to write repository contents. Ensure the `github-activity-state`
    branch can be created and updated by GitHub Actions, and protect it from
    deletion and manual modification without blocking the workflow.
-3. Run **Public GitHub activity** on `main` with **bootstrap** checked exactly
-   once. This records the current event window without posting historical events;
-   it does not turn the separately posted manual snapshot into live feed entries.
-   The scheduled workflow then runs approximately every ten minutes. A dispatch
-   without bootstrap may also be used to poll immediately.
+2. For first-time setup, run **Public GitHub activity** on `main` with
+   **bootstrap** checked:
+
+   ```sh
+   gh workflow run github-activity.yml -R SemRels/.github --ref main -f bootstrap=true
+   ```
+
+   Confirm **Initialize feed checkpoint** succeeded. This records the current
+   event window and neither uses the Discord secret nor posts historical events.
+   A repeated bootstrap with an existing valid checkpoint does not change it.
+   Until initialized, scheduled runs fail with a missing checkpoint error.
+3. Before publishing, configure the repository Actions secret
+   `DISCORD_GITHUB_ACTIVITY_WEBHOOK_URL` with the dedicated Discord webhook URL.
+   Never put it in code, logs or an issue. Use the next scheduled run or dispatch
+   with **bootstrap** unchecked to verify **Publish public events**. An empty
+   poll does not confirm Discord delivery; check the next eligible public event.
 4. Enable and monitor GitHub Actions failure notifications for maintainers.
    Investigate failed or delayed runs promptly; the workflow deliberately fails
    rather than silently resetting a missing or invalid checkpoint.

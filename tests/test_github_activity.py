@@ -171,18 +171,40 @@ class RunTests(unittest.TestCase):
         self.assertFalse(self.saved)
 
     def test_missing_state_requires_bootstrap(self):
-        self.state = None
-        with self.assertRaisesRegex(feed.FeedError, "bootstrap"):
-            self.execute()
-        self.assertFalse(self.saved)
         with (mock.patch.object(feed, "read_state", return_value=(None, None)),
-              mock.patch.object(feed, "fetch_events", return_value=(self.events, False)),
-              mock.patch.object(feed, "github", return_value={"object": {"sha": "x"}}),
-              mock.patch.object(feed, "save_state", side_effect=self.save),
-              mock.patch.object(feed, "request", side_effect=self.send)):
-            feed.run("token", WEBHOOK, True)
-        self.assertEqual(self.state["anchor"], "3")
-        self.assertFalse(self.sent)
+              mock.patch.object(feed, "fetch_events", return_value=(self.events, False)) as fetch,
+              mock.patch.object(feed, "save_state") as save,
+              mock.patch.object(feed, "request") as send):
+            with self.assertRaisesRegex(feed.FeedError, "explicit bootstrap"):
+                feed.run("token", WEBHOOK)
+        fetch.assert_not_called()
+        save.assert_not_called()
+        send.assert_not_called()
+
+    def test_bootstrap_initializes_without_discord_and_can_resume_branch_creation(self):
+        for branch in (None, {"ref": f"refs/heads/{feed.STATE_BRANCH}"}):
+            with self.subTest(branch=branch):
+                with (mock.patch.object(feed, "read_state", return_value=(None, None)),
+                      mock.patch.object(feed, "fetch_events", return_value=(self.events, False)),
+                      mock.patch.object(feed, "github", return_value=branch),
+                      mock.patch.object(feed, "create_state_branch") as create,
+                      mock.patch.object(feed, "save_state") as save,
+                      mock.patch.object(feed, "request") as send):
+                    feed.run("token", None, bootstrap=True)
+                self.assertEqual(create.call_count, int(branch is None))
+                save.assert_called_once_with("token", {"version": 1, "anchor": "3", "seen": ["3", "2", "1"]}, None)
+                send.assert_not_called()
+
+    def test_bootstrap_does_not_poll_or_overwrite_existing_state(self):
+        with (mock.patch.object(feed, "read_state", return_value=(self.state, "sha")),
+              mock.patch.object(feed, "fetch_events", return_value=(self.events, False)) as fetch,
+              mock.patch.object(feed, "github", return_value=METADATA),
+              mock.patch.object(feed, "save_state") as save,
+              mock.patch.object(feed, "request", return_value={"id": "message"}) as send):
+            feed.run("token", WEBHOOK, bootstrap=True)
+        fetch.assert_not_called()
+        save.assert_not_called()
+        send.assert_not_called()
 
     def test_initial_empty_window_overflow_fails(self):
         self.state = {"version": 1, "anchor": None, "seen": []}
